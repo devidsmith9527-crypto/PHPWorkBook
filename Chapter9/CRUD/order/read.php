@@ -29,9 +29,9 @@
                 <td><?php echo $row['order_id']; ?></td>
                 <td><?php 
                     $customer_id =  $row['customer_id']; 
-                    //$stmt = $pdo->prepare("SELECT * FROM customer WHERE customer_id = ?");            
-                    //$stmt->execute([$customer_id]);
-                    $stmt = $pdo->prepare("SELECT * FROM customer WHERE customer_id = [$customer_id]");
+                    $stmt = $pdo->prepare("SELECT * FROM customer WHERE customer_id = ?");            
+                    $stmt->execute([$customer_id]);
+                    //$stmt = $pdo->prepare("SELECT * FROM customer WHERE customer_id = [$customer_id]");
                     $customer = $stmt->fetch(PDO::FETCH_ASSOC);
                     echo $customer['customer_name'];
                 ?></td>
