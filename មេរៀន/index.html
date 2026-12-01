@@ -27,6 +27,8 @@
             --primary: #4f46e5;
             --primary-hover: #4338ca;
             --secondary: #0078d4;
+            --teal: #0d9488;
+            --teal-hover: #0f766e;
             --emerald: #059669;
             --amber: #d97706;
             --purple: #7c3aed;
@@ -149,6 +151,25 @@
             border-color: var(--primary);
             color: var(--primary);
             transform: translateY(-1px);
+        }
+        .pill-btn-teal {
+            background: #f0fdfa;
+            border-color: #99f6e4;
+            color: var(--teal-hover);
+        }
+        .pill-btn-teal:hover {
+            background: var(--teal);
+            border-color: var(--teal);
+            color: #ffffff;
+        }
+        body.dark-mode .pill-btn-teal {
+            background: rgba(13, 148, 136, 0.2);
+            border-color: rgba(45, 212, 191, 0.35);
+            color: #2dd4bf;
+        }
+        body.dark-mode .pill-btn-teal:hover {
+            background: var(--teal);
+            color: #ffffff;
         }
 
         /* Main Wrapper */
@@ -526,6 +547,35 @@
             border-color: var(--primary);
         }
 
+        /* Featured Full CRUD Practical Guide Card (Spans 2 columns on Desktop to balance Row 4) */
+        .featured-crud-card {
+            grid-column: span 2;
+            background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 65%, #eff6ff 100%);
+            border: 1.5px solid #0d9488;
+        }
+        .featured-crud-card:hover {
+            border-color: #0f766e;
+        }
+        body.dark-mode .featured-crud-card {
+            background: linear-gradient(135deg, rgba(13, 148, 136, 0.16) 0%, #0f172a 65%, rgba(2, 132, 199, 0.14) 100%);
+            border-color: #14b8a6;
+        }
+        .week-badge-teal {
+            background: #ccfbf1;
+            color: #0f766e;
+        }
+        body.dark-mode .week-badge-teal {
+            background: rgba(13, 148, 136, 0.35);
+            color: #2dd4bf;
+        }
+        .btn-handout-teal {
+            background: var(--teal);
+            color: #ffffff;
+        }
+        .btn-handout-teal:hover {
+            background: var(--teal-hover);
+        }
+
         .lesson-meta {
             display: flex;
             justify-content: space-between;
@@ -565,6 +615,8 @@
             line-height: 1.45;
         }
         body.dark-mode .lesson-card h3 { color: #a5b4fc; }
+        .featured-crud-card h3 { color: #0f766e; }
+        body.dark-mode .featured-crud-card h3 { color: #2dd4bf; }
 
         .lesson-en {
             font-family: var(--font-en);
@@ -657,7 +709,7 @@
             color: var(--text-muted);
         }
 
-        /* Special Milestone Strip (Week 8 Mid-Term / Week 14 Showcase / Week 15 Final) */
+        /* Special Milestone Strip */
         .milestone-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -685,6 +737,17 @@
             font-size: 8.6pt;
             color: var(--text-muted);
         }
+        .milestone-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 6px;
+            font-size: 8.2pt;
+            font-weight: 700;
+            color: var(--teal-hover);
+        }
+        .milestone-link:hover { text-decoration: underline; }
+        body.dark-mode .milestone-link { color: #2dd4bf; }
 
         /* Assessment & Resources Section */
         .bottom-grid {
@@ -807,6 +870,7 @@
             .hero { grid-template-columns: 1fr; }
             .core-grid { grid-template-columns: 1fr; }
             .lessons-grid { grid-template-columns: repeat(2, 1fr); }
+            .featured-crud-card { grid-column: span 2; }
             .milestone-grid { grid-template-columns: 1fr; }
             .bottom-grid { grid-template-columns: 1fr; }
         }
@@ -818,6 +882,7 @@
             .hero-left h2 { font-size: 14pt; }
             .stats-row { grid-template-columns: repeat(2, 1fr); }
             .lessons-grid { grid-template-columns: 1fr; }
+            .featured-crud-card { grid-column: span 1; }
             .assess-list, .tools-grid { grid-template-columns: 1fr; }
             .hide-sm { display: none; }
         }
@@ -842,6 +907,9 @@
             <a href="PLO.html" target="_blank" class="pill-btn hide-sm">
                 <i class="fa-solid fa-bullseye"></i> PLOs
             </a>
+            <a href="Handout_CRUD.html" target="_blank" class="pill-btn pill-btn-teal hide-sm">
+                <i class="fa-solid fa-laptop-code"></i> CRUD Guide
+            </a>
             <button id="themeToggle" class="pill-btn" onclick="toggleTheme()" title="ប្តូរពណ៌ផ្ទៃ">
                 <i class="fa-solid fa-moon"></i> <span class="hide-sm">Dark Mode</span>
             </button>
@@ -860,19 +928,19 @@
             <h2>ការអភិវឌ្ឍកម្មវិធីវ៉ិបជាមួយ PHP និង MySQL</h2>
             <div class="subtitle-en">Web Application Development with PHP &amp; MySQL &mdash; Learning Hub &amp; Course Dashboard</div>
             <p class="desc">
-                មជ្ឈមណ្ឌលប្រមូលផ្តុំឯកសារសិក្សាផ្លូវការសម្រាប់មុខវិជ្ជា <b>PHP &amp; MySQL</b> រួមមាន លទ្ធផលនៃកម្មវិធីអប់រំ (១៦ PLOs), ប្លង់មុខវិជ្ជាលម្អិត (Course Syllabus ១៥ សប្តាហ៍ / ៣០ Sessions), ឯកសារអានជំនួយស្មារតី (Handouts មេរៀនទី ១ ដល់ទី ១០) និងស្លាយបង្ហាញ (Presentation Slides) គ្របដណ្តប់លើ XAMPP, VS Code, GitHub, PHP 8, OOP, MySQL, PDO, ប្រតិបត្តិការ CRUD, និងប្រព័ន្ធ Authentication (Sessions &amp; Bcrypt Hashing)។
+                មជ្ឈមណ្ឌលប្រមូលផ្តុំឯកសារសិក្សាផ្លូវការសម្រាប់មុខវិជ្ជា <b>PHP &amp; MySQL</b> រួមមាន លទ្ធផលនៃកម្មវិធីអប់រំ (១៦ PLOs), ប្លង់មុខវិជ្ជាលម្អិត (Course Syllabus ១៥ សប្តាហ៍), ឯកសារអាន (Handouts មេរៀនទី ១-១០), ស្លាយបង្ហាញ និង<b>មគ្គុទ្ទេសក៍អនុវត្តគម្រោង CRUD ទាំង ៣ Entity Types (PDO + AuthN/AuthZ)</b>។
             </p>
             <div class="stats-row">
                 <div class="stat-box">
-                    <span class="val">10</span>
-                    <span class="lbl">មេរៀនស្នូល (Lessons)</span>
+                    <span class="val">10 + 1</span>
+                    <span class="lbl">មេរៀន &amp; CRUD Lab</span>
                 </div>
                 <div class="stat-box">
                     <span class="val">15 Wks</span>
                     <span class="lbl">៤៥ ម៉ោង (៣ ក្រេឌីត)</span>
                 </div>
                 <div class="stat-box">
-                    <span class="val">20</span>
+                    <span class="val">21</span>
                     <span class="lbl">ឯកសារឌីជីថល (Files)</span>
                 </div>
                 <div class="stat-box">
@@ -941,8 +1009,8 @@
     <!-- LESSONS SECTION -->
     <div class="section-header">
         <div>
-            <div class="section-title"><i class="fa-solid fa-layer-group"></i> ២. មេរៀនស្នូលទាំង ១០ (Core Lessons: Handouts &amp; Slides)</div>
-            <div class="section-subtitle">ឯកសារអានលម្អិត (រួមមានទ្រឹស្តី កូដ PHP 8/SQL លំហាត់ Lab និងចម្លើយ) និងស្លាយបង្ហាញសម្រាប់ថ្នាក់រៀន</div>
+            <div class="section-title"><i class="fa-solid fa-layer-group"></i> ២. មេរៀនស្នូលទាំង ១០ និងមគ្គុទ្ទេសក៍ CRUD (Handouts &amp; Slides)</div>
+            <div class="section-subtitle">ឯកសារអានលម្អិត (រួមមានទ្រឹស្តី កូដ PHP 8/SQL លំហាត់ Lab ចម្លើយ និងមគ្គុទ្ទេសក៍ CRUD ពេញលេញ) និងស្លាយបង្ហាញ</div>
         </div>
     </div>
 
@@ -950,13 +1018,13 @@
     <div class="toolbar">
         <div class="search-wrap">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" id="searchInput" class="search-input" placeholder="ស្វែងរកមេរៀន ឬពាក្យគន្លឹះ (ឧ. XAMPP, OOP, Inheritance, PDO, CRUD, Bcrypt, Session)..." oninput="filterLessons()">
+            <input type="text" id="searchInput" class="search-input" placeholder="ស្វែងរកមេរៀន ឬពាក្យគន្លឹះ (ឧ. XAMPP, OOP, PDO, CRUD, 3 Entities, Bcrypt, Session)..." oninput="filterLessons()">
         </div>
         <div class="filter-tabs">
-            <button class="filter-tab active" onclick="setFilter('all', this)">ទាំងអស់ (10)</button>
+            <button class="filter-tab active" onclick="setFilter('all', this)">ទាំងអស់ (11)</button>
             <button class="filter-tab" onclick="setFilter('slides', this)">មានស្លាយបង្ហាញ (8)</button>
             <button class="filter-tab" onclick="setFilter('php-oop', this)">មេរៀន ១-៦: PHP 8 &amp; OOP</button>
-            <button class="filter-tab" onclick="setFilter('db-auth', this)">មេរៀន ៧-១០: MySQL, PDO, CRUD &amp; Auth</button>
+            <button class="filter-tab" onclick="setFilter('db-auth', this)">មេរៀន ៧-១០ &amp; CRUD Guide (5)</button>
         </div>
     </div>
 
@@ -1193,6 +1261,33 @@
             </div>
         </article>
 
+        <!-- Featured Practical Guide: Handout_CRUD.html (Spans 2 columns on desktop to balance Row 4) -->
+        <article class="lesson-card featured-crud-card" data-category="db-auth" data-keywords="handout_crud crud 3 entities categories products users pdo modular connection export import mysqldump auth_guard navbar register login logout output quiz 30">
+            <div>
+                <div class="lesson-meta">
+                    <span class="week-badge week-badge-teal"><i class="fa-solid fa-star"></i> មគ្គុទ្ទេសក៍អនុវត្តរួម (Weeks 10-14 Lab Guide)</span>
+                    <span class="clo-badge">CLO 4 &amp; CLO 5</span>
+                </div>
+                <h3>មគ្គុទ្ទេសក៍អនុវត្តពិស្ដារ ៖ CRUD ពេញលេញទាំង ៣ Entity Types (PDO + AuthN/AuthZ)</h3>
+                <div class="lesson-en">Complete 21-File Modular Project: categories/ &bull; products/ &bull; users/ &bull; auth/ &bull; config/ &bull; Output &amp; 30-Pt Quiz</div>
+                <p class="lesson-topics">
+                    ឯកសារអនុវត្តផ្ទាល់ដ៏ពេញលេញ ២៥ ទំព័រ (សម្រាប់ទូរស័ព្ទ និងកុំព្យូទ័រ)៖ ការបង្កើត RDBMS ៣ Entity Types (<code>database.sql</code>), Export/Import, PDO Modularity (<code>config/db.php</code>), Authentication &amp; RBAC (<code>includes/auth_guard.php</code>), កូដ CRUD ពេញលេញអាច <b>Copy-Paste</b> ដំណើរការបាន ១០០% ទាំង <code>categories/</code>, <code>products/</code> និង <code>users/</code> ព្រមទាំង Output Preview និងសំណួរត្រួតពិនិត្យ ៣០ ពិន្ទុ។
+                </p>
+                <div class="tag-list">
+                    <span class="mini-tag">21 Complete Files</span>
+                    <span class="mini-tag">3 Entity Types</span>
+                    <span class="mini-tag">Copy &amp; Run</span>
+                    <span class="mini-tag">Output Previews</span>
+                    <span class="mini-tag">RBAC (403)</span>
+                    <span class="mini-tag">30-Pt Quiz</span>
+                </div>
+            </div>
+            <div class="lesson-actions">
+                <a href="Handout_CRUD.html" target="_blank" class="btn-handout btn-handout-teal"><i class="fa-solid fa-book-open"></i> បើកមគ្គុទ្ទេសក៍ Handout_CRUD (25p)</a>
+                <a href="Handout_CRUD.html#sec-quiz" target="_blank" class="btn-slides"><i class="fa-solid fa-pen-to-square"></i> តេស្តសំណួរត្រួតពិនិត្យ (៣០ ពិន្ទុ)</a>
+            </div>
+        </article>
+
         <!-- Empty search fallback -->
         <div id="emptyState" class="empty-state">
             <i class="fa-solid fa-folder-open" style="font-size: 28pt; margin-bottom: 10px; color: var(--primary);"></i>
@@ -1209,10 +1304,12 @@
         <div class="milestone-card purple">
             <h4><i class="fa-solid fa-people-group" style="color: var(--purple);"></i> សប្តាហ៍ទី ១៤ ៖ បទបង្ហាញ Mini Project (១៥%) &amp; Pre-Laravel</h4>
             <p>បង្ហាញគម្រោងក្រុម (School, E-Commerce, Task App) លើ GitHub, Code Review និងណែនាំ Composer + ស្ថាបត្យកម្ម MVC សម្រាប់ត្រៀម Laravel Framework។</p>
+            <a href="Handout_CRUD.html" target="_blank" class="milestone-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> មើលគម្រូកូដ CRUD ៣ Entities (Handout_CRUD)</a>
         </div>
         <div class="milestone-card rose">
             <h4><i class="fa-solid fa-graduation-cap" style="color: var(--rose);"></i> សប្តាហ៍ទី ១៥ ៖ ប្រឡងបញ្ចប់ឆមាស Final Exam (៤០%)</h4>
             <p>អនុវត្តសរសេរកូដលើកុំព្យូទ័រ (១២០-១៥០ នាទី)៖ បង្កើត MySQL DB, ភ្ជាប់ PDO, មុខងារ CRUD ពេញលេញ និងប្រព័ន្ធ Login Authentication។</p>
+            <a href="Handout_CRUD.html#sec-quiz" target="_blank" class="milestone-link"><i class="fa-solid fa-pen-to-square"></i> ហាត់ធ្វើសំណួររំលឹក ៣០ ពិន្ទុ</a>
         </div>
     </section>
 
